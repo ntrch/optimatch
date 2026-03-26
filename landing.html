@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OptiMatch | Tahmin Etmeyi Bırak. Eşleşmeye Başla.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#46f1c5",
+          "secondary": "#a855f7",
+          "background": "#0D0F14",
+          "surface": "#0D0F14",
+          "surface-container": "#16181D",
+          "surface-container-high": "#1E2026",
+          "on-surface": "#E2E2E9",
+          "on-surface-variant": "#94A3B8",
+        },
+        fontFamily: {
+          "headline": ["Sora", "sans-serif"],
+          "body": ["DM Sans", "sans-serif"],
+          "label": ["DM Sans", "sans-serif"]
+        },
+      },
+    },
+  }
+</script>
+<style>
+  body {
+    background-color: #0D0F14;
+    color: #E2E2E9;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .hero-gradient {
+    background: radial-gradient(circle at 50% 50%, rgba(70, 241, 197, 0.03) 0%, rgba(13, 15, 20, 0) 70%);
+  }
+  .cta-kinetic {
+    background: linear-gradient(135deg, #46f1c5 0%, #a855f7 100%);
+  }
+  .logo-glow {
+    filter: drop-shadow(0 0 8px rgba(70, 241, 197, 0.3));
+  }
+</style>
+</head>
+<body class="bg-background selection:bg-primary/30 font-body">
+
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-background/80 backdrop-blur-md border-b border-white/5">
+  <div class="flex items-center gap-2">
+    <button onclick="window.history.back()" class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 text-on-surface mr-1">
+        <span class="material-symbols-outlined text-lg">arrow_back_ios_new</span>
+    </button>
+    <img alt="OptiMatch Logo" class="w-8 h-8 logo-glow" src="assets/OptiMatchlogo.png"/>
+    <span class="font-headline font-extrabold tracking-tighter text-primary text-xl">OPTIMATCH</span>
+  </div>
+  <div class="flex items-center gap-4">
+    <button class="text-on-surface-variant font-label font-bold text-xs tracking-widest uppercase hover:text-primary transition-colors">YARDIM</button>
+  </div>
+</header>
+
+<main class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-12 hero-gradient">
+
+  <!-- Analysis Visual Card -->
+  <div class="relative w-full max-w-lg mx-auto mb-10">
+    <div class="absolute -top-10 -left-10 w-48 h-48 bg-primary/10 blur-[80px] rounded-full"></div>
+    <div class="relative z-10 bg-surface-container rounded-2xl p-6 md:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <p class="text-primary font-headline font-bold text-[10px] uppercase tracking-[0.2em] mb-1">PROFIL ANALİZİ</p>
+          <h3 class="text-on-surface font-headline font-bold text-xl">Performans Skoru</h3>
+        </div>
+        <div class="bg-surface-container-high p-3 rounded-xl border border-white/5">
+          <span class="material-symbols-outlined text-primary text-2xl">insights</span>
+        </div>
+      </div>
+      <div class="space-y-5">
+        <div class="space-y-2">
+          <div class="flex justify-between text-[11px] font-label font-bold uppercase tracking-wider text-on-surface-variant">
+            <span>GÖRSEL ETKİ</span>
+            <span class="text-primary">88%</span>
+          </div>
+          <div class="h-2 w-full bg-background rounded-full overflow-hidden">
+            <div class="h-full bg-primary w-[88%] rounded-full shadow-[0_0_12px_rgba(70,241,197,0.4)]"></div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex justify-between text-[11px] font-label font-bold uppercase tracking-wider text-on-surface-variant">
+            <span>BİYO ÖZGÜNLÜĞÜ</span>
+            <span class="text-secondary">62%</span>
+          </div>
+          <div class="h-2 w-full bg-background rounded-full overflow-hidden">
+            <div class="h-full bg-secondary w-[62%] rounded-full shadow-[0_0_12px_rgba(168,85,247,0.4)]"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/5 flex items-center justify-between">
+        <div class="flex -space-x-3">
+          <div class="w-9 h-9 rounded-full border-2 border-surface-container bg-surface-container-high flex items-center justify-center overflow-hidden">
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">person</span>
+          </div>
+          <div class="w-9 h-9 rounded-full border-2 border-surface-container bg-surface-container-high flex items-center justify-center overflow-hidden">
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">person_2</span>
+          </div>
+          <div class="w-9 h-9 rounded-full border-2 border-surface-container bg-surface-container-high flex items-center justify-center overflow-hidden">
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">person_3</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+          </span>
+          <p class="text-[11px] text-on-surface-variant font-medium">Bugün +12.4k analiz yapıldı</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-2xl w-full text-center">
+    <h1 class="font-headline font-extrabold text-4xl md:text-6xl tracking-tight text-on-surface mb-6 leading-[1.1]">
+      Tahmin Etmeyi Bırak.<br/>
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Eşleşmeye Başla.</span>
+    </h1>
+    <p class="font-body text-base md:text-lg text-on-surface-variant leading-relaxed max-w-lg mx-auto mb-10">
+      Dating profilini veri odaklı analizlerle optimize et. Fotoğraflarını ve biyografini yapay zeka ile analiz ederek daha kaliteli eşleşmelerin kapısını arala.
+    </p>
+    <div class="flex flex-col gap-4 max-w-xs mx-auto w-full">
+      <button onclick="window.location.href='signup.html'" class="cta-kinetic text-white h-14 rounded-xl font-label font-bold text-base flex items-center justify-center gap-2 shadow-[0_15px_35px_rgba(168,85,247,0.25)] hover:brightness-110 active:scale-[0.98] transition-all duration-200">
+        Profilimi Optimize Et
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </button>
+      <button onclick="window.location.href='login.html'" class="h-14 rounded-xl border border-white/10 font-label font-bold text-on-surface hover:bg-surface-container-high active:scale-[0.98] transition-all duration-200 flex items-center justify-center">
+        Zaten bir hesabın var mı? <span class="text-primary ml-1">Giriş Yap</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Trust Markers -->
+  <div class="mt-20 w-full max-w-3xl flex flex-wrap justify-center gap-x-12 gap-y-6 opacity-40 grayscale hover:opacity-80 transition-opacity">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-xl">verified_user</span>
+      <span class="font-headline font-bold uppercase tracking-widest text-[10px]">Güvenli Veri</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-xl">psychology</span>
+      <span class="font-headline font-bold uppercase tracking-widest text-[10px]">AI Destekli</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-xl">monitoring</span>
+      <span class="font-headline font-bold uppercase tracking-widest text-[10px]">Gerçek Sonuçlar</span>
+    </div>
+  </div>
+</main>
+
+<!-- Animated Background Elements -->
+<div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+  <div class="absolute top-[15%] right-[-5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]"></div>
+  <div class="absolute bottom-[5%] left-[-5%] w-[450px] h-[450px] bg-secondary/5 rounded-full blur-[100px]"></div>
+</div>
+
+</body>
+</html>

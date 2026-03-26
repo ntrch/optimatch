@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Yardım ve Destek | OPTIMATCH</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        body { background-color: #0c0d0f; color: #e2e2e9; font-family: 'Space Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .bg-kinetic-gradient { background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%); }
+        .nav-item.active .glow-bg { opacity: 1 !important; transform: scale(1); }
+        .nav-item.active span { color: white !important; }
+        .nav-item .glow-bg { transform: scale(0.8); }
+        
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .faq-item.open .faq-content {
+            max-height: 200px;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#00CCFF", "secondary": "#A855F7", "surface": "#0c0d0f",
+                "surface-container": "#121418", "surface-container-low": "#1a1c21", "surface-container-high": "#23262d",
+                "on-surface": "#e2e2e9", "on-surface-variant": "#9ca3af", "outline-variant": "#2d3139"
+              },
+              fontFamily: { "headline": ["Space Grotesk"], "body": ["Manrope"], "label": ["Manrope"] }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+    <div class="flex items-center gap-3">
+        <button onclick="window.history.back()" class="material-symbols-outlined text-on-surface hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-200" data-icon="arrow_back">arrow_back</button>
+        <h1 class="font-headline font-bold text-lg text-white tracking-tight">Yardım ve Destek</h1>
+    </div>
+</header>
+
+<main class="pt-24 px-6 max-w-3xl mx-auto space-y-8">
+    
+    <!-- Contact Card -->
+    <div class="bg-gradient-brand p-[1px] rounded-3xl group">
+        <div class="bg-surface-container-low rounded-[23px] p-6 text-center space-y-4 h-full relative overflow-hidden">
+            <div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center mx-auto shadow-xl group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-3xl text-primary">support_agent</span>
+            </div>
+            <h2 class="font-headline font-bold text-xl text-white">Canlı Destek Asistanı</h2>
+            <p class="font-body text-sm text-on-surface-variant">Faturalandırma, teknik problemler veya tavsiyeler için 7/24 bizimle iletişime geçebilirsiniz.</p>
+            <button class="bg-white text-[#0c0d0f] font-headline font-bold tracking-widest uppercase text-xs px-8 py-3 rounded-full hover:bg-gray-200 transition-colors active:scale-95">Sohbeti Başlat</button>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <section class="space-y-4">
+        <h3 class="font-headline text-[11px] font-bold text-on-surface-variant uppercase tracking-[0.2em] px-2">Sıkça Sorulan Sorular</h3>
+        <div class="bg-surface-container-low border border-outline-variant/20 rounded-3xl p-2 px-6">
+            
+            <div class="faq-item border-b border-outline-variant/10 py-5 cursor-pointer">
+                <div class="flex justify-between items-center">
+                    <p class="font-label font-bold text-on-surface text-sm">OPTIMATCH Gold aboneliğimi nasıl iptal ederim?</p>
+                    <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-300 faq-icon">expand_more</span>
+                </div>
+                <div class="faq-content">
+                    <p class="font-body text-xs text-on-surface-variant mt-3 leading-relaxed">Aboneliğinizi bu sayfadan "Hesap" veya "Abonelik" alanına girerek App Store / Google Play üzerinden iptal edebilirsiniz. Fatura döngünüz tamamlanana kadar premium özelliklerini kullanmaya devam edersiniz.</p>
+                </div>
+            </div>
+
+            <div class="faq-item border-b border-outline-variant/10 py-5 cursor-pointer">
+                <div class="flex justify-between items-center">
+                    <p class="font-label font-bold text-on-surface text-sm">Fotoğraf analiz puanım neden düştü?</p>
+                    <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-300 faq-icon">expand_more</span>
+                </div>
+                <div class="faq-content">
+                    <p class="font-body text-xs text-on-surface-variant mt-3 leading-relaxed">Algoritmalarımız mevcut dating trendleri ve bölgesel başarı metriklerine göre periyodik olarak kendini günceller. Başarısı azalan fotoğraflar için trendlerin değişimi veya çözünürlük kalite düşüşü neden olabilir.</p>
+                </div>
+            </div>
+
+            <div class="faq-item py-5 cursor-pointer">
+                <div class="flex justify-between items-center">
+                    <p class="font-label font-bold text-on-surface text-sm">Yapay zeka bilgeliği (Bio AI) ne kadar doğru?</p>
+                    <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-300 faq-icon">expand_more</span>
+                </div>
+                <div class="faq-content">
+                    <p class="font-body text-xs text-on-surface-variant mt-3 leading-relaxed">OptiMatch yapay zekası, bölgenizdeki en başarılı yüz binlerce profilden elde edilen veri seti üzerine eğitilmiştir. Verdiği bio önerileri ve analizleriniz %95+ oranında artan başarı ivmesi sağlamaktadır.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<nav id="dynamic-navbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-[100] flex justify-around items-center h-16 bg-[#0c0e12]/90 backdrop-blur-2xl border border-white/5 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.5)] px-2">
+  <a href="analysis-results.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="analysis-results">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div><span class="material-symbols-outlined text-[28px] relative z-10">grid_view</span></a>
+  <a href="photo-performance.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="photo-performance">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div><span class="material-symbols-outlined text-[28px] relative z-10">photo_library</span></a>
+  <a href="optiscore.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="optiscore">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div><span class="material-symbols-outlined text-[28px] relative z-10">trending_up</span></a>
+  <a href="bio.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="bio">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div><span class="material-symbols-outlined text-[28px] relative z-10">edit_note</span></a>
+  <a href="profile.html" class="nav-item active relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-white" data-id="profile">
+    <div class="glow-bg absolute inset-0 rounded-full transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div><span class="material-symbols-outlined text-[28px] relative z-10">account_circle</span></a>
+</nav>
+
+<script>
+    document.querySelectorAll('.faq-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        });
+    });
+</script>
+</body>
+</html>

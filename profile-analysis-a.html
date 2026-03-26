@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>OPTIMATCH | Profil Analizi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "inverse-on-surface": "#2f3035",
+            "on-surface-variant": "#bbc8d0",
+            "on-primary-fixed": "#001f29",
+            "surface-container-low": "#1a1c20",
+            "outline-variant": "#3c494e",
+            "secondary-fixed-dim": "#d8b9ff",
+            "primary": "#00CCFF",
+            "error": "#ffb4ab",
+            "tertiary-container": "#ff9aeb",
+            "primary-container": "#00ccff",
+            "on-secondary-fixed": "#290055",
+            "secondary": "#d8b9ff",
+            "surface": "#0C0E12",
+            "on-error": "#690005",
+            "primary-fixed-dim": "#5ed4ff",
+            "on-surface": "#e2e2e8",
+            "inverse-primary": "#006782",
+            "surface-variant": "#333539",
+            "surface-container-lowest": "#0c0e12",
+            "on-background": "#e2e2e8",
+            "background": "#0C0E12",
+            "surface-container-highest": "#333539",
+            "on-tertiary-fixed-variant": "#83007a",
+            "on-secondary-fixed-variant": "#6200bc",
+            "tertiary-fixed-dim": "#ffacec",
+            "on-primary": "#003545",
+            "surface-container-high": "#282a2e",
+            "on-primary-container": "#005369",
+            "on-secondary-container": "#d5b5ff",
+            "on-secondary": "#450086",
+            "surface-bright": "#37393e",
+            "inverse-surface": "#e2e2e8",
+            "on-tertiary-fixed": "#390035",
+            "surface-tint": "#00CCFF",
+            "surface-container": "#1e2024",
+            "secondary-fixed": "#eddcff",
+            "on-tertiary": "#5d0056",
+            "on-primary-fixed-variant": "#004d63",
+            "tertiary": "#ffc7ef",
+            "on-error-container": "#ffdad6",
+            "secondary-container": "#6e06d0",
+            "outline": "#869399",
+            "surface-dim": "#111318",
+            "on-tertiary-container": "#8b0082",
+            "tertiary-fixed": "#ffd7f2",
+            "primary-fixed": "#bbe9ff",
+            "error-container": "#93000a"
+          },
+          fontFamily: {
+            "headline": ["Sora", "sans-serif"],
+            "body": ["DM Sans", "sans-serif"],
+            "label": ["Sora", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass-card {
+      background: rgba(30, 32, 36, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .kinetic-gradient {
+      background: linear-gradient(135deg, #00CCFF 0%, #D8B9FF 100%);
+    }
+
+    .bg-kinetic-gradient {
+      background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%);
+    }
+
+    .text-kinetic {
+      background: linear-gradient(to bottom right, #00CCFF, #D8B9FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+  <!-- TopAppBar -->
+  <header class="fixed top-0 w-full z-50 bg-[#0C0E12]/80 backdrop-blur-xl border-b border-outline-variant/10">
+    <div class="flex justify-between items-center px-6 h-16 w-full">
+      <div class="flex items-center gap-2">
+        <button onclick="window.history.back()" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-variant transition-colors active:scale-95 text-on-surface mr-1">
+            <span class="material-symbols-outlined text-xl">arrow_back_ios_new</span>
+        </button>
+        <div class="w-8 h-8 rounded-full flex items-center justify-center">
+          <img alt="OptiMatch Logo" class="w-full h-full object-contain" src="assets/OptiMatchlogo.png" />
+        </div>
+        <span class="font-headline font-bold text-xl tracking-tight text-kinetic">OptiMatch</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div onclick="window.location.href='profile.html'"
+          class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/20 flex items-center justify-center overflow-hidden cursor-pointer hover:bg-surface-variant transition-colors active:scale-95">
+          <span class="material-symbols-outlined text-on-surface-variant">person</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="pt-24 px-6 max-w-2xl mx-auto pb-40">
+    <!-- Hero Section -->
+    <section class="mb-12">
+      <h1 class="font-headline text-4xl font-extrabold tracking-tight text-on-surface mb-3">Profil Analizi</h1>
+      <p class="text-on-surface-variant text-lg leading-relaxed font-normal">Eşleşme profilini optimize etmek için ekran
+        görüntüsünü yükle.</p>
+    </section>
+    <!-- Step 1 -->
+    <div class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <span
+          class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary text-sm font-bold font-headline">01</span>
+        <h2 class="font-headline font-semibold text-xl tracking-tight">Genel Profil</h2>
+      </div>
+      <p class="text-on-surface-variant text-sm mb-5 leading-relaxed">Profilinin genel görünümünün ekran görüntüsünü
+        yükle.</p>
+      <div class="relative group cursor-pointer" onclick="triggerFileSelect(this)">
+        <div
+          class="w-full aspect-[4/3] rounded-3xl border-2 border-dashed border-outline-variant/30 bg-surface-container-lowest flex flex-col items-center justify-center gap-4 transition-all group-hover:bg-surface-container-low group-hover:border-primary/40 overflow-hidden bg-cover bg-center">
+          <div
+            class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary text-3xl">photo_camera</span>
+          </div>
+          <span class="text-xs font-label uppercase tracking-widest font-semibold text-on-surface-variant">Ekran
+            görüntüsü yükle</span>
+        </div>
+      </div>
+    </div>
+    <!-- Step 2 -->
+    <div id="step2Block" class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <span
+          class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary text-sm font-bold font-headline">02</span>
+        <h2 class="font-headline font-semibold text-xl tracking-tight">Biyografi (Hakkımda)</h2>
+      </div>
+      <p class="text-on-surface-variant text-sm mb-5 leading-relaxed">Biyografi analizi için biyografi kısmının
+        tamamının ekran görüntüsünü yükle.</p>
+      <!-- Tip Box -->
+      <div class="glass-card rounded-2xl p-5 mb-5 border border-primary/10 flex gap-4 items-start">
+        <div class="mt-0.5">
+          <span class="material-symbols-outlined text-primary text-2xl"
+            style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+        </div>
+        <div class="flex-1">
+          <p class="text-sm text-on-surface leading-normal">
+            <strong class="text-primary">İpucu:</strong> Ekran görüntüsü alman yeterli. AI motorumuz metni otomatik
+            olarak ayıklar ve tonlama analizi yapar.
+          </p>
+        </div>
+      </div>
+      <div class="relative group cursor-pointer" onclick="triggerFileSelect(this)">
+        <div
+          class="w-full aspect-[16/9] rounded-3xl border-2 border-dashed border-outline-variant/30 bg-surface-container-lowest flex flex-col items-center justify-center gap-4 transition-all group-hover:bg-surface-container-low group-hover:border-primary/40 overflow-hidden bg-cover bg-center">
+          <div
+            class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary text-3xl">photo_camera</span>
+          </div>
+          <span class="text-xs font-label uppercase tracking-widest font-semibold text-on-surface-variant">Ekran
+            görüntüsü yükle</span>
+        </div>
+      </div>
+    </div>
+    <!-- Step 3 -->
+    <div class="mb-16">
+      <div class="flex items-center gap-3 mb-4">
+        <span
+          class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary text-sm font-bold font-headline">03</span>
+        <h2 class="font-headline font-semibold text-xl tracking-tight">Diğer Fotoğraflar</h2>
+      </div>
+      <p class="text-on-surface-variant text-sm mb-5 leading-relaxed">En iyi sonucu almak için diğer tüm fotoğraflarının
+        ekran görüntülerini veya doğrudan fotoğraflarını ekle.</p>
+      <div class="grid grid-cols-2 gap-4">
+        <div onclick="triggerFileSelect(this)"
+          class="aspect-square rounded-2xl border-2 border-dashed border-outline-variant/30 bg-surface-container-lowest flex flex-col items-center justify-center gap-2 group cursor-pointer hover:bg-surface-container-low transition-colors overflow-hidden bg-cover bg-center">
+          <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-3xl">add</span>
+        </div>
+        <div onclick="triggerFileSelect(this)"
+          class="aspect-square rounded-2xl border-2 border-dashed border-outline-variant/30 bg-surface-container-lowest flex flex-col items-center justify-center gap-2 group cursor-pointer hover:bg-surface-container-low transition-colors overflow-hidden bg-cover bg-center">
+          <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-3xl">add</span>
+        </div>
+      </div>
+    </div>
+    <input id="analyzeBtn" type="button" value="Analizi Başlat"
+      class="w-full kinetic-gradient py-5 rounded-full font-headline font-extrabold text-[#0C0E12] uppercase tracking-widest text-sm shadow-[0_12px_40px_rgba(0,204,255,0.3)] hover:opacity-90 transition-all active:scale-[0.98] duration-200 cursor-pointer">
+    <p id="analyzeError" class="text-red-400 text-center text-sm hidden mt-3"></p>
+  </main>
+  
+  <input type="file" id="sharedImageInput" class="hidden" accept="image/*" onchange="handleFileSelect(event)">
+  <script>
+    let activeBox = null;
+    let uploadedFiles = {}; // key: box index, value: File object
+    let boxIndex = 0;
+
+    function triggerFileSelect(element) {
+      activeBox = element;
+      document.getElementById('sharedImageInput').click();
+    }
+  
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (file && activeBox) {
+        // Store file reference with box id
+        if (!activeBox.dataset.boxId) {
+          activeBox.dataset.boxId = boxIndex++;
+        }
+        uploadedFiles[activeBox.dataset.boxId] = file;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const targetDiv = activeBox.querySelector('div') || activeBox;
+          targetDiv.style.backgroundImage = `url(${e.target.result})`;
+          targetDiv.style.backgroundSize = 'cover';
+          targetDiv.style.backgroundPosition = 'center';
+          targetDiv.innerHTML = ''; // Hide the icons
+        }
+        reader.readAsDataURL(file);
+      }
+      event.target.value = '';
+    }
+
+    document.getElementById('analyzeBtn').addEventListener('click', async () => {
+      const token = localStorage.getItem('token');
+      const errorEl = document.getElementById('analyzeError');
+      const btn = document.getElementById('analyzeBtn');
+
+      errorEl.classList.add('hidden');
+
+      // Find first uploaded file (box 0 = main profile photo)
+      const fileKeys = Object.keys(uploadedFiles);
+      if (fileKeys.length === 0) {
+        errorEl.innerText = 'Lütfen en az bir fotoğraf yükleyin.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      if (!token) {
+        errorEl.innerText = 'Oturum süresi dolmuş. Lütfen giriş yapın.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.value = 'Yapay Zeka Analiz Ediyor...';
+      btn.disabled = true;
+
+      try {
+        const primaryFile = uploadedFiles[fileKeys[0]];
+        const formData = new FormData();
+        formData.append('photo', primaryFile);
+
+        const res = await fetch('http://localhost:3000/api/ai/photo', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` },
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.status === 'success') {
+          // Store result for the results page to use
+          localStorage.setItem('lastPhotoAnalysis', JSON.stringify(data.data));
+          window.location.href = 'optiscore.html';
+        } else {
+          errorEl.innerText = 'AI Hatası: ' + (data.error || 'Bilinmeyen hata');
+          errorEl.classList.remove('hidden');
+        }
+      } catch(err) {
+        errorEl.innerText = 'Bağlantı hatası. Node.js çalışıyor mu?';
+        errorEl.classList.remove('hidden');
+      } finally {
+        btn.value = 'Analizi Başlat';
+        btn.disabled = false;
+      }
+    });
+  </script>
+
+<!-- BottomNavBar -->
+  <nav id="bottomNav"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-lg z-50 flex justify-around items-center p-2 bg-surface/80 backdrop-blur-2xl border border-white/5 rounded-full shadow-2xl">
+    <!-- Dashboard (Active Highlighted) -->
+    <a class="flex flex-col items-center justify-center bg-kinetic-gradient text-white w-14 h-14 rounded-full shadow-lg shadow-primary/20 scale-110 -translate-y-2 border-4 border-background"
+      href="#">
+      <span class="material-symbols-outlined text-2xl" data-icon="dashboard">dashboard</span>
+    </a>
+    <!-- Photos -->
+    <a class="flex flex-col items-center justify-center text-on-surface-variant w-12 h-12 rounded-full hover:text-primary transition-all"
+      href="#">
+      <span class="material-symbols-outlined text-xl" data-icon="photo_library">photo_library</span>
+    </a>
+    <!-- Improvement -->
+    <a class="flex flex-col items-center justify-center text-on-surface-variant w-12 h-12 rounded-full hover:text-primary transition-all"
+      href="#">
+      <span class="material-symbols-outlined text-xl" data-icon="trending_up">trending_up</span>
+    </a>
+    <!-- Bio -->
+    <a class="flex flex-col items-center justify-center text-on-surface-variant w-12 h-12 rounded-full hover:text-primary transition-all"
+      href="#">
+      <span class="material-symbols-outlined text-xl" data-icon="edit_note">edit_note</span>
+    </a>
+    <!-- Profile -->
+    <a class="flex flex-col items-center justify-center text-on-surface-variant w-12 h-12 rounded-full hover:text-primary transition-all"
+      href="#">
+      <span class="material-symbols-outlined text-xl" data-icon="account_circle">account_circle</span>
+    </a>
+  </nav>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      // Hide navbar if coming from URL param OR if the user is currently in the middle of onboarding (sessionStorage check)
+      if (urlParams.get('from') === 'onboarding' || sessionStorage.getItem('userType')) {
+        const nav = document.getElementById('bottomNav');
+        if (nav) nav.style.display = 'none';
+      }
+      
+      // Hide Bio step if requested (e.g. from Re-analyze Photos)
+      if (urlParams.get('hideBio') === 'true') {
+        const step2 = document.getElementById('step2Block');
+        if (step2) step2.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+
+</html>

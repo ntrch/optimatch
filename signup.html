@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OptiMatch | Giriş / Kayıt Ol</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-container-lowest": "#0c0e12",
+          "surface-tint": "#00ccff",
+          "secondary": "#d8b9ff",
+          "on-secondary-container": "#d5b5ff",
+          "surface-container-low": "#16181d",
+          "error": "#ffb4ab",
+          "primary-container": "#00ccff",
+          "on-secondary-fixed": "#290055",
+          "primary-fixed-dim": "#5ed4ff",
+          "primary": "#00ccff",
+          "on-tertiary": "#5d0056",
+          "error-container": "#93000a",
+          "surface-bright": "#37393e",
+          "secondary-fixed": "#eddcff",
+          "on-surface": "#f0f2f5",
+          "on-secondary": "#450086",
+          "inverse-surface": "#e2e2e8",
+          "on-tertiary-fixed-variant": "#83007a",
+          "inverse-primary": "#006782",
+          "tertiary-fixed": "#ffd7f2",
+          "tertiary": "#ffc7ef",
+          "surface-container": "#1e2024",
+          "outline-variant": "#2a2d35",
+          "on-tertiary-fixed": "#390035",
+          "on-error": "#690005",
+          "secondary-container": "#6e06d0",
+          "tertiary-container": "#ff9aeb",
+          "on-primary-container": "#003545",
+          "on-primary": "#001f29",
+          "on-secondary-fixed-variant": "#6200bc",
+          "surface-container-highest": "#333539",
+          "on-surface-variant": "#aebbc4",
+          "surface-variant": "#333539",
+          "primary-fixed": "#bbe9ff",
+          "on-primary-fixed": "#001f29",
+          "background": "#0c0e12",
+          "surface": "#0c0e12",
+          "surface-container-high": "#23262d",
+          "on-background": "#f0f2f5",
+          "on-tertiary-container": "#8b0082",
+          "on-primary-fixed-variant": "#004d63",
+          "inverse-on-surface": "#2f3035"
+        },
+        fontFamily: {
+          "headline": ["Sora", "sans-serif"],
+          "body": ["DM Sans", "sans-serif"],
+          "label": ["Sora", "sans-serif"]
+        },
+        borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2.5rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .kinetic-obsidian-glow {
+    box-shadow: 0 0 40px -10px rgba(0, 204, 255, 0.15);
+  }
+  .obsidian-button {
+    background: linear-gradient(145deg, #16181d 0%, #0c0e12 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .primary-gradient {
+    background: linear-gradient(135deg, #00ccff 0%, #0088ff 100%);
+  }
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col items-center justify-center selection:bg-primary/30 p-0 m-0">
+
+<!-- Background Elements -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none -z-10 bg-[#0c0e12]">
+  <div class="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-primary/5 rounded-full blur-[120px]"></div>
+  <div class="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-primary/5 rounded-full blur-[120px]"></div>
+</div>
+
+<!-- Main Content -->
+<main class="w-full max-w-[440px] px-8 flex flex-col items-center justify-center gap-12 py-12">
+
+  <!-- Header Section -->
+  <header class="flex flex-col items-center text-center gap-8 w-full">
+    <div class="relative group">
+      <div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-125 opacity-50 group-hover:opacity-70 transition-opacity"></div>
+      <img alt="OptiMatch Logo" class="relative w-48 h-auto object-contain" src="assets/OptiMatchlogo.png"/>
+    </div>
+    <div class="space-y-3">
+      <p class="text-on-surface-variant text-base font-medium font-body leading-relaxed max-w-[280px] mx-auto">Tahmin etmeyi bırak, eşleşmeye başla.</p>
+    </div>
+  </header>
+
+  <!-- Authentication Forms -->
+  <section class="w-full flex flex-col gap-10">
+    <div class="space-y-4">
+      <!-- Primary Action -->
+      <button onclick="window.location.href='register.html'" class="primary-gradient w-full py-4.5 h-[64px] font-headline font-bold text-on-primary flex items-center justify-center gap-2.5 shadow-xl hover:brightness-110 active:scale-[0.98] transition-all rounded-full">
+        <span class="material-symbols-outlined text-[22px]">mail</span>
+        Email ile Kayıt Ol
+      </button>
+
+      <div class="flex items-center gap-4 py-3">
+        <div class="h-[1px] flex-1 bg-outline-variant"></div>
+        <span class="text-xs font-label font-bold uppercase tracking-[0.2em] text-on-surface-variant/40">veya</span>
+        <div class="h-[1px] flex-1 bg-outline-variant"></div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4">
+        <!-- Google Button -->
+        <button class="obsidian-button w-full py-4.5 h-[64px] flex items-center justify-center gap-4 text-on-surface font-medium hover:bg-surface-container-high hover:border-white/10 transition-all active:scale-[0.98] rounded-full">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          <span class="font-body">Google ile Devam Et</span>
+        </button>
+
+        <!-- Apple Button -->
+        <button class="obsidian-button w-full py-4.5 h-[64px] flex items-center justify-center gap-4 text-on-surface font-medium hover:bg-surface-container-high hover:border-white/10 transition-all active:scale-[0.98] rounded-full">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.05 20.28c-.96.95-2.43 2.12-4.14 2.12-1.63 0-2.1-.98-4.04-.98-1.93 0-2.49.95-4.04.98-1.72 0-3.32-1.29-4.32-2.72-2.01-2.9-1.54-7.25.41-10.03.96-1.38 2.4-2.26 3.97-2.29 1.2-.02 2.34.81 3.07.81.72 0 2.1-.99 3.53-.84 1.5.06 2.65.6 3.42 1.73-3.13 1.87-2.62 5.86.49 7.15-.65 1.58-1.5 3.12-2.35 4.07zM12.03 5.07c-.08-2.23 1.81-4.13 3.96-4.18.13 2.32-2.06 4.26-3.96 4.18z"/>
+          </svg>
+          <span class="font-body">Apple ile Devam Et</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Login Link -->
+    <div class="text-center pt-2">
+      <p class="text-on-surface-variant/80 text-[15px]">
+        Zaten bir hesabınız var mı?
+        <a class="text-primary font-bold hover:text-primary-container transition-colors ml-1" href="auth.html">Giriş Yap</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <footer class="w-full grid grid-cols-2 gap-4 mt-4">
+    <div class="p-5 rounded-lg obsidian-button flex flex-col items-center text-center gap-3">
+      <span class="material-symbols-outlined text-primary text-2xl">shield_person</span>
+      <div class="space-y-1">
+        <span class="text-[11px] font-label font-bold uppercase tracking-widest block text-on-surface">GÜVENLİ</span>
+        <span class="text-[10px] text-on-surface-variant font-medium">Uçtan uca gizlilik</span>
+      </div>
+    </div>
+    <div class="p-5 rounded-lg obsidian-button flex flex-col items-center text-center gap-3">
+      <span class="material-symbols-outlined text-primary text-2xl">analytics</span>
+      <div class="space-y-1">
+        <span class="text-[11px] font-label font-bold uppercase tracking-widest block text-on-surface">ANALİZ</span>
+        <span class="text-[10px] text-on-surface-variant font-medium">Bilimsel skorlama</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Notice -->
+  <p class="text-[11px] text-center text-on-surface-variant/40 max-w-[300px] leading-relaxed">
+    Devam ederek, Kullanım Koşulları ve Gizlilik Politikası'nı kabul etmiş olursunuz.
+    OptiMatch bir <span class="text-on-surface-variant/60">Kinetic Obsidian</span> iştirakidir.
+  </p>
+
+</main>
+</body>
+</html>

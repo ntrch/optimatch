@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Tercihler | OPTIMATCH</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        body { background-color: #0c0d0f; color: #e2e2e9; font-family: 'Space Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .bg-kinetic-gradient { background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%); }
+        .nav-item.active .glow-bg { opacity: 1 !important; transform: scale(1); }
+        .nav-item.active span { color: white !important; }
+        .nav-item .glow-bg { transform: scale(0.8); }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#00CCFF", "secondary": "#A855F7", "surface": "#0c0d0f",
+                "surface-container": "#121418", "surface-container-low": "#1a1c21", "surface-container-high": "#23262d",
+                "on-surface": "#e2e2e9", "on-surface-variant": "#9ca3af", "outline-variant": "#2d3139"
+              },
+              fontFamily: { "headline": ["Space Grotesk"], "body": ["Manrope"], "label": ["Manrope"] }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+    <div class="flex items-center gap-3">
+        <button onclick="window.history.back()" class="material-symbols-outlined text-on-surface hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-200" data-icon="arrow_back">arrow_back</button>
+        <h1 class="font-headline font-bold text-lg text-white tracking-tight">Tercihler</h1>
+    </div>
+</header>
+
+<main class="pt-24 px-6 max-w-3xl mx-auto space-y-8">
+    <!-- UI & Language Settings -->
+    <section class="space-y-4">
+        <h3 class="font-headline text-[11px] font-bold text-secondary uppercase tracking-[0.2em] px-2">Kişiselleştirme</h3>
+        <div class="bg-surface-container-low border border-outline-variant/20 rounded-3xl p-6">
+            <div class="space-y-6">
+                <!-- Dark Mode -->
+                <div class="flex items-center justify-between pb-6 border-b border-outline-variant/10">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+                            <span class="material-symbols-outlined" data-icon="dark_mode" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-label font-bold text-on-surface mb-1">Karanlık Mod</p>
+                            <p class="font-body text-xs text-on-surface-variant">Düşük ışık performansı için</p>
+                        </div>
+                    </div>
+                    <!-- Toggle active -->
+                    <div class="w-12 h-6 bg-kinetic-gradient rounded-full relative p-1 cursor-pointer toggle-btn shadow-[0_0_15px_rgba(168,85,247,0.3)]">
+                        <div class="w-4 h-4 bg-white rounded-full absolute right-1 shadow-md transition-all"></div>
+                    </div>
+                </div>
+
+                <!-- Language Selector -->
+                <div>
+                    <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-lg" data-icon="language">language</span>
+                        Uygulama Dili
+                    </label>
+                    <div class="relative">
+                        <select class="w-full bg-surface-container-high border border-outline-variant/30 rounded-xl px-5 py-4 text-sm font-headline font-semibold text-on-surface focus:border-secondary/50 focus:ring-1 focus:ring-secondary/50 outline-none transition-all appearance-none cursor-pointer">
+                            <option>Türkçe (Türkiye)</option>
+                            <option>English (US)</option>
+                            <option>Deutsch (A-B Test)</option>
+                        </select>
+                        <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Unified Bottom NavBar -->
+<nav id="dynamic-navbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-[100] flex justify-around items-center h-16 bg-[#0c0e12]/90 backdrop-blur-2xl border border-white/5 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.5)] px-2">
+  <a href="analysis-results.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="analysis-results">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div><span class="material-symbols-outlined text-[28px] relative z-10">grid_view</span></a>
+  <a href="photo-performance.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="photo-performance">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div><span class="material-symbols-outlined text-[28px] relative z-10">photo_library</span></a>
+  <a href="optiscore.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="optiscore">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div><span class="material-symbols-outlined text-[28px] relative z-10">trending_up</span></a>
+  <a href="bio.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="bio">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div><span class="material-symbols-outlined text-[28px] relative z-10">edit_note</span></a>
+  <a href="profile.html" class="nav-item active relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-white" data-id="profile">
+    <div class="glow-bg absolute inset-0 rounded-full transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div><span class="material-symbols-outlined text-[28px] relative z-10">account_circle</span></a>
+</nav>
+
+<script>
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if(this.classList.contains('bg-surface-container-high')) {
+                this.className = 'w-12 h-6 bg-kinetic-gradient rounded-full relative p-1 cursor-pointer toggle-btn shadow-[0_0_15px_rgba(168,85,247,0.3)]';
+                this.children[0].className = 'w-4 h-4 bg-white rounded-full absolute right-1 shadow-md transition-all';
+            } else {
+                this.className = 'w-12 h-6 bg-surface-container-high border border-outline-variant rounded-full relative p-1 cursor-pointer toggle-btn shadow-none';
+                this.children[0].className = 'w-4 h-4 bg-on-surface-variant rounded-full absolute left-1 transition-all';
+            }
+        });
+    });
+</script>
+</body>
+</html>

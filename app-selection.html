@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OPTIMATCH | Uygulama Seçimi</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-dim": "#111318",
+          "outline": "#869399",
+          "tertiary-fixed-dim": "#ffacec",
+          "secondary-fixed-dim": "#d8b9ff",
+          "on-error-container": "#ffdad6",
+          "surface-container-high": "#282a2e",
+          "on-background": "#e2e2e8",
+          "surface": "#111318",
+          "on-tertiary-container": "#8b0082",
+          "inverse-on-surface": "#2f3035",
+          "on-primary-fixed-variant": "#004d63",
+          "surface-variant": "#333539",
+          "primary-fixed": "#bbe9ff",
+          "on-primary-fixed": "#001f29",
+          "background": "#111318",
+          "secondary-fixed": "#eddcff",
+          "on-surface": "#e2e2e8",
+          "on-secondary": "#450086",
+          "inverse-surface": "#e2e2e8",
+          "on-tertiary-fixed-variant": "#83007a",
+          "inverse-primary": "#006782",
+          "tertiary-fixed": "#ffd7f2",
+          "tertiary": "#ffc7ef",
+          "surface-container": "#1e2024",
+          "outline-variant": "#3c494e",
+          "on-tertiary-fixed": "#390035",
+          "on-error": "#690005",
+          "tertiary-container": "#ff9aeb",
+          "on-primary-container": "#005369",
+          "secondary-container": "#6e06d0",
+          "on-secondary-fixed-variant": "#6200bc",
+          "on-primary": "#003545",
+          "on-surface-variant": "#bbc8d0",
+          "surface-container-highest": "#333539",
+          "surface-container-lowest": "#0c0e12",
+          "surface-tint": "#5ed4ff",
+          "secondary": "#d8b9ff",
+          "on-secondary-container": "#d5b5ff",
+          "surface-container-low": "#1a1c20",
+          "error": "#ffb4ab",
+          "primary-fixed-dim": "#5ed4ff",
+          "primary-container": "#00ccff",
+          "on-secondary-fixed": "#290055",
+          "error-container": "#93000a",
+          "primary": "#9de2ff",
+          "on-tertiary": "#5d0056",
+          "surface-bright": "#37393e"
+        },
+        fontFamily: {
+          "headline": ["Space Grotesk"],
+          "body": ["Manrope"],
+          "label": ["Space Grotesk"]
+        },
+        borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  body {
+    background-color: #0D0F14;
+    font-family: 'Manrope', sans-serif;
+  }
+  .kinetic-gradient {
+    background: linear-gradient(135deg, #9de2ff 0%, #d8b9ff 100%);
+  }
+  .kinetic-border-gradient {
+    background: linear-gradient(#111318, #111318) padding-box,
+                linear-gradient(135deg, #9de2ff 0%, #d8b9ff 100%) border-box;
+    border: 2px solid transparent;
+  }
+  .glass-card {
+    background: rgba(30, 32, 36, 0.7);
+    backdrop-filter: blur(20px);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  body {
+    min-height: max(884px, 100dvh);
+  }
+</style>
+</head>
+<body class="text-on-surface antialiased">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-[#111318]/80 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+  <div class="flex items-center gap-2">
+    <button onclick="window.history.back()" class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 text-on-surface mr-1">
+        <span class="material-symbols-outlined text-lg">arrow_back_ios_new</span>
+    </button>
+    <img alt="OptiMatch Logo" class="h-8 w-8 object-contain" src="assets/OptiMatchlogo.png"/>
+    <h1 class="text-2xl font-bold bg-gradient-to-r from-[#9de2ff] to-[#d8b9ff] bg-clip-text text-transparent font-['Space_Grotesk'] tracking-tighter">OptiMatch</h1>
+  </div>
+  <div class="flex items-center gap-4">
+    <span class="material-symbols-outlined text-slate-400 hover:opacity-80 transition-opacity cursor-pointer">help_outline</span>
+  </div>
+</header>
+
+<main class="pt-24 pb-32 px-6 max-w-2xl mx-auto min-h-screen">
+  <!-- Hero Section -->
+  <section class="mb-12">
+    <h2 class="font-headline text-4xl font-bold tracking-tight text-on-surface mb-3">Hangi Uygulama?</h2>
+    <p class="text-on-surface-variant text-lg max-w-md">Optimize etmek istediğiniz platformu seçin. AI algoritmalarımız bu platformun dinamiklerine göre çalışır.</p>
+  </section>
+
+  <!-- App Grid -->
+  <div class="grid grid-cols-1 gap-4" id="appGrid">
+    <!-- Selected Card: Tinder -->
+    <button type="button" class="app-btn relative w-full text-left kinetic-border-gradient rounded-lg p-5 flex items-center gap-5 transition-all active:scale-[0.98] duration-200">
+      <div class="logo-box relative h-16 w-16 rounded-xl overflow-hidden bg-surface-container-highest shrink-0 shadow-lg flex items-center justify-center grayscale-0">
+        <img class="w-[90%] h-[90%] object-contain" alt="Tinder app logo icon" src="assets/tinderlogo.png"/>
+      </div>
+      <div class="flex-grow">
+        <h3 class="font-headline text-xl font-bold text-on-surface">Tinder</h3>
+        <p class="text-on-surface-variant text-sm mt-0.5">En popüler eşleşme platformu</p>
+      </div>
+      <div class="icon-container h-8 w-8 rounded-full kinetic-gradient flex items-center justify-center shadow-lg">
+        <span class="material-symbols-outlined text-on-primary-fixed text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      </div>
+    </button>
+
+    <!-- Card: Hinge -->
+    <button type="button" class="app-btn w-full text-left glass-card rounded-lg p-5 flex items-center gap-5 transition-all hover:bg-surface-container-highest/50 active:scale-[0.98] duration-200 group">
+      <div class="logo-box relative h-16 w-16 rounded-xl overflow-hidden bg-surface-container-highest shrink-0 grayscale group-hover:grayscale-0 transition-all flex items-center justify-center">
+        <img class="w-[90%] h-[90%] object-contain rounded" alt="Hinge app logo icon" src="assets/hingelogo.jpeg"/>
+      </div>
+      <div class="flex-grow">
+        <h3 class="font-headline text-xl font-bold text-on-surface">Hinge</h3>
+        <p class="text-on-surface-variant text-sm mt-0.5">Ciddi ilişkiler için tasarlandı</p>
+      </div>
+      <div class="icon-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+      </div>
+    </button>
+
+    <!-- Card: Bumble -->
+    <button type="button" class="app-btn w-full text-left glass-card rounded-lg p-5 flex items-center gap-5 transition-all hover:bg-surface-container-highest/50 active:scale-[0.98] duration-200 group">
+      <div class="logo-box relative h-16 w-16 rounded-xl overflow-hidden bg-surface-container-highest shrink-0 grayscale group-hover:grayscale-0 transition-all flex items-center justify-center">
+        <img class="w-[90%] h-[90%] object-contain rounded" alt="Bumble app logo icon" src="assets/bumblelogo.jpeg"/>
+      </div>
+      <div class="flex-grow">
+        <h3 class="font-headline text-xl font-bold text-on-surface">Bumble</h3>
+        <p class="text-on-surface-variant text-sm mt-0.5">İlk adımı kadınlar atar</p>
+      </div>
+      <div class="icon-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+      </div>
+    </button>
+
+    <!-- Card: Happn -->
+    <button type="button" class="app-btn w-full text-left glass-card rounded-lg p-5 flex items-center gap-5 transition-all hover:bg-surface-container-highest/50 active:scale-[0.98] duration-200 group">
+      <div class="logo-box relative h-16 w-16 rounded-xl overflow-hidden bg-surface-container-highest shrink-0 grayscale group-hover:grayscale-0 transition-all flex items-center justify-center">
+        <img class="object-contain w-[96%] h-[96%]" alt="Happn app logo icon" src="assets/happnlogo.png"/>
+      </div>
+      <div class="flex-grow">
+        <h3 class="font-headline text-xl font-bold text-on-surface">Happn</h3>
+        <p class="text-on-surface-variant text-sm mt-0.5">Karşılaştığın kişilerle eşleş</p>
+      </div>
+      <div class="icon-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+      </div>
+    </button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const buttons = document.querySelectorAll('.app-btn');
+      
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Deselect all
+          buttons.forEach(b => {
+             b.className = "app-btn w-full text-left glass-card rounded-lg p-5 flex items-center gap-5 transition-all hover:bg-surface-container-highest/50 active:scale-[0.98] duration-200 group";
+             const logoBox = b.querySelector('.logo-box');
+             logoBox.className = "logo-box relative h-16 w-16 rounded-xl overflow-hidden bg-surface-container-highest shrink-0 grayscale group-hover:grayscale-0 transition-all flex items-center justify-center";
+             const iconContainer = b.querySelector('.icon-container');
+             iconContainer.className = "icon-container flex items-center justify-center";
+             iconContainer.innerHTML = '<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>';
+          });
+          
+          // Select clicked
+          btn.className = "app-btn relative w-full text-left kinetic-border-gradient rounded-lg p-5 flex items-center gap-5 transition-all active:scale-[0.98] duration-200";
+          const logoBox = btn.querySelector('.logo-box');
+          logoBox.className = "logo-box relative h-16 w-16 rounded-xl overflow-hidden bg-surface-container-highest shrink-0 shadow-lg flex items-center justify-center grayscale-0";
+          const iconContainer = btn.querySelector('.icon-container');
+          iconContainer.className = "icon-container h-8 w-8 rounded-full kinetic-gradient flex items-center justify-center shadow-lg";
+          iconContainer.innerHTML = '<span class="material-symbols-outlined text-on-primary-fixed text-xl" style="font-variation-settings: \'FILL\' 1;">check_circle</span>';
+        });
+      });
+    });
+  </script>
+
+  <!-- Premium Callout -->
+  <section class="mt-12 p-6 rounded-lg bg-gradient-to-br from-surface-container-low to-surface-container-highest relative overflow-hidden shadow-2xl">
+    <div class="absolute -top-12 -right-12 w-32 h-32 bg-primary/10 blur-3xl rounded-full"></div>
+    <div class="absolute -bottom-12 -left-12 w-32 h-32 bg-secondary/10 blur-3xl rounded-full"></div>
+    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="material-symbols-outlined text-tertiary-fixed-dim">auto_awesome</span>
+          <span class="font-label text-xs uppercase tracking-widest text-tertiary">Premium Erişim</span>
+        </div>
+        <h4 class="font-headline text-2xl font-bold text-on-surface">Sınırları Ortadan Kaldırın</h4>
+        <p class="text-on-surface-variant mt-1 text-sm">Tüm platformlara özgü gerçekçi analizler ve en iyi stratejiler.</p>
+      </div>
+      <button type="button" onclick="window.location.href='premium.html?from=onboarding'" class="px-6 py-3 rounded-full bg-surface-container-highest text-primary font-bold text-sm hover:bg-surface-bright transition-colors shadow-inner outline outline-1 outline-outline-variant/20 whitespace-nowrap">
+        Yükselt
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Action Area -->
+<footer class="fixed bottom-0 left-0 w-full p-6 md:p-8 bg-gradient-to-t from-[#0D0F14] via-[#0D0F14]/90 to-transparent flex flex-col items-center gap-4 z-50">
+  <button id="continueBtn" class="w-full max-w-2xl kinetic-gradient h-16 rounded-full flex items-center justify-center gap-3 shadow-[0_10px_40px_rgba(157,226,255,0.3)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group">
+    <span class="text-on-primary-fixed font-headline text-xl font-extrabold tracking-tight">Ücretsiz Devam Et</span>
+    <span class="material-symbols-outlined text-on-primary-fixed font-bold group-hover:translate-x-1 transition-transform">arrow_forward</span>
+  </button>
+  <p class="text-[10px] uppercase tracking-[0.2em] text-outline font-label opacity-60">Kullanım koşullarını kabul ediyorsunuz.</p>
+</footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set up click logic for the "Ücretsiz Devam Et" button based on segmentation parameters
+      const continueBtn = document.getElementById('continueBtn');
+      if (continueBtn) {
+        continueBtn.addEventListener('click', () => {
+          const userType = sessionStorage.getItem('userType');
+          
+          if (userType === 'a') {
+            window.location.href = 'profile-analysis-a.html?from=onboarding';
+          } else if (userType === 'b') {
+            window.location.href = 'profile-analysis-b.html?from=onboarding'; // Placeholder for Segment B screen
+          } else {
+            // Default fallback if type isn't defined
+            window.location.href = 'profile-analysis-a.html?from=onboarding'; 
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

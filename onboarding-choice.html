@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OPTIMATCH | Başlangıç Tercihi</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-container-lowest": "#0c0e12",
+          "surface-tint": "#5ed4ff",
+          "secondary": "#d8b9ff",
+          "on-secondary-container": "#d5b5ff",
+          "surface-container-low": "#1a1c20",
+          "error": "#ffb4ab",
+          "primary-container": "#00ccff",
+          "on-secondary-fixed": "#290055",
+          "primary-fixed-dim": "#5ed4ff",
+          "primary": "#9de2ff",
+          "on-tertiary": "#5d0056",
+          "error-container": "#93000a",
+          "surface-bright": "#37393e",
+          "secondary-fixed": "#eddcff",
+          "on-surface": "#e2e2e8",
+          "on-secondary": "#450086",
+          "inverse-surface": "#e2e2e8",
+          "on-tertiary-fixed-variant": "#83007a",
+          "inverse-primary": "#006782",
+          "tertiary-fixed": "#ffd7f2",
+          "tertiary": "#ffc7ef",
+          "surface-container": "#1e2024",
+          "outline-variant": "#3c494e",
+          "on-tertiary-fixed": "#390035",
+          "on-error": "#690005",
+          "secondary-container": "#6e06d0",
+          "tertiary-container": "#ff9aeb",
+          "on-primary-container": "#005369",
+          "on-primary": "#003545",
+          "on-secondary-fixed-variant": "#6200bc",
+          "surface-container-highest": "#333539",
+          "on-surface-variant": "#bbc8d0",
+          "surface-variant": "#333539",
+          "primary-fixed": "#bbe9ff",
+          "on-primary-fixed": "#001f29",
+          "background": "#0D0F14",
+          "surface": "#0D0F14",
+          "surface-container-high": "#282a2e",
+          "on-background": "#e2e2e8",
+          "on-tertiary-container": "#8b0082",
+          "on-primary-fixed-variant": "#004d63",
+          "inverse-on-surface": "#2f3035"
+        },
+        fontFamily: {
+          "headline": ["Space Grotesk"],
+          "body": ["Manrope"],
+          "label": ["Space Grotesk"]
+        },
+        borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .kinetic-gradient {
+    background: linear-gradient(135deg, #00ccff 0%, #d8b9ff 100%);
+  }
+  .card-glow:hover {
+    box-shadow: 0 0 30px rgba(94, 212, 255, 0.15);
+  }
+</style>
+</head>
+<body class="bg-[#0D0F14] text-on-surface font-body selection:bg-primary/30 min-h-screen">
+
+<main class="px-6 py-12 max-w-lg mx-auto flex flex-col min-h-screen">
+
+  <!-- Logo Header -->
+  <button onclick="window.history.back()" class="absolute left-6 top-6 flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant active:scale-95">
+      <span class="material-symbols-outlined text-xl">arrow_back_ios_new</span>
+  </button>
+  <div class="flex justify-center mb-16">
+    <img alt="OptiMatch Logo" class="h-16 w-auto object-contain" src="assets/OptiMatchlogo.png"/>
+  </div>
+
+  <!-- Headline Section -->
+  <div class="space-y-6 mb-12">
+    <div class="space-y-4 text-center">
+      <span class="text-primary font-label text-sm uppercase tracking-[0.3em] font-bold">HOŞ GELDİNİZ</span>
+      <h1 class="text-5xl font-headline font-bold leading-[1.1] tracking-tight text-on-surface">
+        Nasıl başlamak istersin?
+      </h1>
+      <p class="text-on-surface-variant text-lg leading-relaxed px-4">
+        Profilinizin potansiyelini en üst düzeye çıkarmak için size en uygun yöntemi seçin.
+      </p>
+    </div>
+  </div>
+
+  <!-- Action Selection Cards -->
+  <div class="flex flex-col gap-6 flex-grow">
+
+    <!-- Option A: Optimize Existing -->
+    <button type="button" onclick="sessionStorage.setItem('userType', 'a'); window.location.href='app-selection.html'" class="group relative flex flex-col p-8 rounded-3xl bg-surface-container-low transition-all duration-500 hover:bg-surface-container text-left ring-1 ring-outline-variant/20 active:scale-[0.98] shadow-xl card-glow border border-white/5">
+      <div class="mb-8 w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center transition-transform group-hover:scale-110">
+        <span class="material-symbols-outlined text-primary text-3xl">settings_suggest</span>
+      </div>
+      <div class="space-y-3">
+        <h3 class="text-2xl font-headline font-bold text-on-surface leading-tight">Mevcut profilimi optimize et</h3>
+        <p class="text-on-surface-variant text-base leading-snug opacity-80">
+          Mevcut verilerinizi analiz ederek yapay zeka destekli iyileştirmeler yapın.
+        </p>
+      </div>
+      <div class="mt-8 flex items-center gap-3 text-primary font-label text-xs tracking-widest uppercase font-bold">
+        Devam Et <span class="material-symbols-outlined text-lg translate-x-0 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+      </div>
+      <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-12 -mt-12 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity"></div>
+    </button>
+
+    <!-- Option B: Create New -->
+    <button type="button" onclick="sessionStorage.setItem('userType', 'b'); window.location.href='app-selection.html'" class="group relative flex flex-col p-8 rounded-3xl kinetic-gradient shadow-2xl transition-all duration-500 hover:brightness-110 text-left active:scale-[0.98] border border-white/10">
+      <div class="mb-8 w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center transition-transform group-hover:scale-110">
+        <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+      </div>
+      <div class="space-y-3">
+        <h3 class="text-2xl font-headline font-bold text-on-primary-fixed leading-tight">Sıfırdan en iyi profili oluştur</h3>
+        <p class="text-on-primary-fixed/80 text-base leading-snug">
+          Algoritmalara %100 uyumlu, kusursuz ve yeni bir başlangıç yapın.
+        </p>
+      </div>
+      <div class="mt-8 flex items-center gap-3 text-on-primary-fixed font-label text-xs tracking-widest uppercase font-bold">
+        Hemen Başla <span class="material-symbols-outlined text-lg animate-pulse" style="font-variation-settings: 'FILL' 1;">bolt</span>
+      </div>
+      <div class="absolute inset-0 opacity-10 pointer-events-none overflow-hidden rounded-3xl">
+        <svg height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" width="100%">
+          <path d="M0 100 L100 0 V100 H0 Z" fill="white"></path>
+        </svg>
+      </div>
+    </button>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="mt-12 flex items-center justify-center gap-2 text-sm text-on-surface-variant/60">
+    <span class="material-symbols-outlined text-lg">verified</span>
+    <span class="font-label tracking-wide uppercase text-[10px] font-bold">Kinetic Obsidian Engine v2.0</span>
+  </div>
+
+</main>
+
+<!-- Background Decorative Elements -->
+<div class="fixed top-0 right-0 -z-10 w-full h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed bottom-0 left-0 -z-10 w-full h-[500px] bg-secondary/5 rounded-full blur-[150px] pointer-events-none"></div>
+
+</body>
+</html>

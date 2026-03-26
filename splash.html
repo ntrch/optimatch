@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111318" />
+  <title>OptiMatch – Profilinizi Optimize Edin</title>
+  <meta name="description" content="OptiMatch, flört profilinizi analiz eder ve eşleşme oranınızı maksimize eder." />
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="css/design-system.css" />
+  <!-- Page Styles -->
+  <link rel="stylesheet" href="css/splash.css" />
+</head>
+
+<body>
+<main class="page" id="splash-page">
+
+  <!-- ── Header / Logo ─────────────────────────── -->
+  <header class="splash-header" aria-label="OptiMatch logosu" style="display: flex; justify-content: center; align-items: center; width: 100%; padding-top: 2rem; padding-bottom: 10%;">
+    <div class="logo-wordmark" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;">
+      <img
+        src="assets/OptiMatchlogo.png"
+        alt="OptiMatch logo"
+        class="logo-img"
+        style="width: 81px; height: 81px; object-fit: contain;"
+      />
+    </div>
+  </header>
+
+  <!-- ── Hero Visual ───────────────────────────── -->
+  <section class="hero-visual" aria-hidden="true">
+    <!-- Particle grid -->
+    <div class="particle-grid hero-grid"></div>
+
+    <!-- Ambient background blobs -->
+    <div class="blob blob-primary"></div>
+    <div class="blob blob-secondary"></div>
+
+    <!-- Background faded card (original / unoptimized) -->
+    <article class="profile-card card-bg">
+      <div class="card-dot-row">
+        <div class="card-dot"></div>
+        <div class="card-dot"></div>
+        <div class="card-dot"></div>
+      </div>
+      <div class="card-photo-placeholder card-photo-dim"></div>
+      <div class="card-line" style="width:66%"></div>
+      <div class="card-line" style="width:45%"></div>
+    </article>
+
+    <!-- Foreground optimized card -->
+    <article class="profile-card card-fg">
+      <!-- Optimized badge -->
+      <header class="card-header">
+        <span class="chip chip-optimized label">
+          <span class="icon" style="font-size:0.7rem; font-variation-settings:'FILL' 1;">bolt</span>
+          Optimized
+        </span>
+        <span class="icon verified-icon" style="font-variation-settings:'FILL' 1;">verified</span>
+      </header>
+
+      <!-- Profile photo -->
+      <div class="card-photo">
+        <div class="photo-gradient"></div>
+        <img
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&h=400&fit=crop&crop=face"
+          alt="Optimize edilmiş profil fotoğrafı"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      <!-- Score bar -->
+      <div class="score-bar">
+        <div class="score-fill"></div>
+      </div>
+
+      <!-- Bottom row -->
+      <footer class="card-footer">
+        <div class="card-avatar">
+          <span class="icon" style="font-size:0.875rem; color:var(--surface); font-variation-settings:'FILL' 1;">person</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-line" style="width:3.5rem"></div>
+          <div class="meta-line short" style="width:2.25rem; margin-top: 0.3rem;"></div>
+        </div>
+        <div class="score-badge">92</div>
+      </footer>
+    </article>
+
+    <!-- Floating stat chips -->
+    <div class="stat-chip stat-chip-matches">
+      <span class="icon" style="font-size:0.75rem; font-variation-settings:'FILL' 1; color:var(--primary);">trending_up</span>
+      <span>+47% Eşleşme</span>
+    </div>
+    <div class="stat-chip stat-chip-score">
+      <span class="icon" style="font-size:0.75rem; font-variation-settings:'FILL' 1; color:var(--secondary);">auto_awesome</span>
+      <span>OptiScore 92</span>
+    </div>
+  </section>
+
+  <!-- ── Message ───────────────────────────────── -->
+  <section class="splash-message">
+    <h1 class="splash-title headline">
+      Profiliniz Potansiyel Eşleşmelerinizi Kaçırıyor Olabilir
+    </h1>
+    <p class="splash-body">
+      OptiMatch, flört profilinizi analiz eder, eşleşme oranınızı neyin düşürdüğünü tam olarak söyler ve nasıl düzelteceğini gösterir.
+    </p>
+  </section>
+
+  <!-- ── Actions ───────────────────────────────── -->
+  <section class="splash-actions">
+    <!-- Primary CTA -->
+    <button class="btn-hero" id="cta-analyze" onclick="window.location.href='landing.html'">
+      <span class="icon" style="font-size:1.1rem; font-variation-settings:'FILL' 1;">rocket_launch</span>
+      Profilimi Analiz Et
+    </button>
+
+    <!-- Secondary link -->
+    <a href="landing.html" class="btn-ghost" id="cta-howto">
+      Nasıl çalıştığını gör
+      <span class="icon" style="font-size:1rem;">arrow_forward</span>
+    </a>
+
+    <!-- Social proof -->
+    <div class="social-proof" role="note" aria-label="Kullanıcı puanı">
+      <div class="stars-row">
+        <span class="stars-value">★ 4.8</span>
+        <span class="stars-sep">—</span>
+        <span class="stats-text">12.400+ optimize edilmiş profil</span>
+      </div>
+    </div>
+
+    <!-- Progress indicator -->
+    <div class="progress-dots" role="progressbar" aria-valuenow="1" aria-valuemax="3" aria-label="Adım 1 / 3">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/splash.js" defer></script>
+</body>
+</html>

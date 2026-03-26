@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>OPTIMATCH | Biyo ve Soru Analizi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#00CCFF",
+            "secondary": "#A855F7",
+            "background": "#0A0A0A",
+            "surface": "#141414",
+            "surface-container": "#1F1F1F",
+            "on-surface": "#E5E5E5",
+            "on-surface-variant": "#A3A3A3",
+            "outline-variant": "#262626",
+          },
+          fontFamily: {
+            "headline": ["Space Grotesk"],
+            "body": ["Space Grotesk"],
+            "label": ["Space Grotesk"]
+          },
+          borderRadius: {
+            "DEFAULT": "9999px",
+            "lg": "9999px",
+            "xl": "9999px",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(20, 20, 20, 0.7);
+      backdrop-filter: blur(24px);
+    }
+    .kinetic-gradient {
+      background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%);
+    }
+    .bg-kinetic-gradient {
+      background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%);
+    }
+    .heatmap-strong {
+      background: rgba(0, 204, 255, 0.15);
+      border-bottom: 2px solid #00CCFF;
+    }
+    .heatmap-weak {
+      background: rgba(168, 85, 247, 0.15);
+      border-bottom: 2px solid #A855F7;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 10px;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-black">
+
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-20 bg-background/80 backdrop-blur-md border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <div class="w-10 h-10 flex items-center justify-center overflow-hidden">
+      <img alt="OPTIMATCH Logo" class="w-full h-full object-contain" src="assets/OptiMatchlogo.png"/>
+    </div>
+    <span class="font-headline font-black tracking-tight text-white text-xl uppercase">OPTIMATCH</span>
+  </div>
+  <div class="flex items-center gap-4">
+      <div onclick="window.location.href='account.html'" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center overflow-hidden cursor-pointer hover:bg-surface-variant transition-colors">
+        <span class="font-headline font-bold text-sm text-primary uppercase" id="headerProfileInitials">E</span>
+      </div>
+      <button onclick="window.location.href='preferences.html'" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full active:scale-95 duration-200" data-icon="settings">settings</button>
+  </div>
+</header>
+
+<main class="pt-28 pb-32 px-6 max-w-5xl mx-auto opacity-0 transition-opacity duration-300">
+  <!-- Hero Section -->
+  <section class="mb-12">
+    <span class="text-primary font-headline font-bold uppercase tracking-[0.3em] text-[10px] mb-2 block">Stratejik Denetim</span>
+    <h1 class="font-headline font-bold text-5xl md:text-6xl tracking-tighter leading-[0.9] mb-4 max-w-2xl">
+      BİYO VE SORU <span class="text-primary italic">ANALİZİ</span>
+    </h1>
+    <p class="text-on-surface-variant text-lg max-w-xl font-light">Profilin yerel bölgedeki en iyi <span class="text-secondary font-bold">%18</span> içerisinde yer alıyor. Küçük dokunuşlarla elit seviyeye çıkabilirsin.</p>
+  </section>
+
+  <!-- Bento Grid Layout -->
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+    <!-- Bio Engagement Heatmap -->
+    <div class="md:col-span-8 bg-surface rounded-[2rem] p-8 border border-outline-variant/20">
+      <div class="flex justify-between items-start mb-10">
+        <div>
+          <h2 class="font-headline font-bold text-2xl text-on-surface mb-1">Mevcut Biyografi</h2>
+          <p class="text-on-surface-variant text-[10px] uppercase tracking-widest font-semibold">Aktif Strateji</p>
+        </div>
+        <div class="flex items-center gap-2 bg-black/40 px-4 py-2 rounded-full border border-primary/20">
+          <span class="material-symbols-outlined text-primary text-sm" data-icon="insights">insights</span>
+          <span class="text-[10px] font-black text-primary tracking-widest uppercase">Canlı Isı Haritası</span>
+        </div>
+      </div>
+      <div class="relative text-xl md:text-2xl leading-relaxed font-light text-on-surface font-headline">
+          Ben gün boyu <span class="heatmap-strong px-1">ürün tasarlayan</span> ve vaktinin çoğunu <span class="heatmap-weak px-1">fontlar üzerine düşünen</span> biriyim. Şehrin <span class="heatmap-strong px-1">gizli espresso barlarını</span> birlikte keşfedecek birini arıyorum. Harika ekşi maya ekmek yaparım ama 20 dakikalık bir ders dinlemek istemiyorsan <span class="heatmap-weak px-1">spor rutinimi sorma</span>.
+      </div>
+      <div class="mt-12 grid grid-cols-3 gap-4 border-t border-outline-variant/10 pt-8">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mb-1">Okunabilirlik</p>
+          <p class="text-primary font-bold text-lg">Mükemmel</p>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mb-1">Mizah</p>
+          <p class="text-secondary font-bold text-lg">Düşük</p>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mb-1">Özgünlük</p>
+          <p class="text-white font-bold text-lg">Orta</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Performance Metrics -->
+    <div class="md:col-span-4 space-y-6">
+      <!-- AI-Suggested Bio Preview (FREEMIUM LOCKED) -->
+      <div class="relative bg-surface rounded-[2rem] p-6 overflow-hidden border border-outline-variant/20 group">
+        <div class="absolute inset-0 kinetic-gradient opacity-5 pointer-events-none"></div>
+        <h3 class="font-headline font-bold text-lg mb-4 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+          Yapay Zeka Optimizasyonu
+        </h3>
+        <div class="freemium-blur-target blur-[8px] select-none opacity-40 space-y-2 pointer-events-none transition-all duration-300">
+          <p class="text-sm italic">Gündüzleri kullanıcı deneyimi tasarlıyor, hafta sonları ise şehrin en iyi kremasını avlıyorum. Gel çift shot kahve eşliğinde tipografi tartışalım...</p>
+        </div>
+        
+        <div class="freemium-lock hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-black/60 backdrop-blur-sm z-20 cursor-pointer transition-colors hover:bg-black/80" onclick="window.location.href='premium.html?from=locked'">
+          <span class="material-symbols-outlined text-secondary text-4xl mb-3" data-icon="lock">lock</span>
+          <p class="font-headline font-bold text-white mb-5 text-sm">Optimize Edilmiş Metni Aç</p>
+          <button class="kinetic-gradient text-[#0c0e12] font-black py-3 px-6 rounded-full text-[10px] tracking-widest uppercase transition-transform active:scale-95 shadow-lg shadow-primary/20 hover:opacity-90">
+              OPTIMATCH GOLD İLE ERİŞ
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Module -->
+      <div class="bg-surface rounded-[2rem] p-6 border border-outline-variant/20">
+        <div class="flex justify-between items-end mb-4">
+          <span id="bioScore" class="text-5xl font-headline font-black text-primary tracking-tighter">84</span>
+          <span class="text-[10px] uppercase tracking-widest text-on-surface-variant pb-1">Profil Sağlığı</span>
+        </div>
+        <div class="w-full bg-outline-variant/30 h-1 rounded-full overflow-hidden">
+          <div class="kinetic-gradient h-full w-[84%]"></div>
+        </div>
+        <p id="bioCritique" class="mt-4 text-xs text-on-surface-variant leading-relaxed">
+            Biyografin <span class="text-primary font-bold">ilgi çekici</span>, ancak soru cevaplarındaki mizah oranı grubunun ortalamasının altında kalıyor.
+        </p>
+      </div>
+    </div>
+
+    <!-- Prompts Section -->
+    <div class="md:col-span-12 mt-4">
+      <div class="flex items-end justify-between mb-8 px-2">
+        <div>
+          <h2 class="font-headline font-bold text-3xl text-on-surface tracking-tight">En Çok İlgi Çeken 3 Soru</h2>
+          <p class="text-on-surface-variant text-sm">Kendi karakter tipine göre özel öneriler.</p>
+        </div>
+        <button id="refreshBioBtn" class="text-primary font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 hover:bg-surface-container-high px-6 py-3 rounded-full border border-outline-variant/30 transition-all">
+          <span id="refreshBtnText">Biyografiyi Yeniden Analiz Et</span> <span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Prompt Card 1 -->
+        <div class="bg-surface rounded-[2rem] p-8 border border-outline-variant/20 hover:border-primary/40 transition-all duration-500 group">
+          <span class="bg-primary/10 text-primary text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest mb-6 inline-block">Yüksek İlgi</span>
+          <h4 class="text-on-surface-variant text-[10px] uppercase tracking-[0.2em] mb-2 font-bold">Soru Kalıbı</h4>
+          <p id="alt1" class="font-headline font-bold text-xl mb-8 text-on-surface leading-snug">"Şu ana kadar yaptığım en plansız şey..."</p>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-sm" data-icon="trending_up">trending_up</span>
+            <span class="text-[10px] font-bold text-on-surface uppercase tracking-wider">%92 Eşleşme İhtimali</span>
+          </div>
+        </div>
+        <!-- Prompt Card 2 -->
+        <div class="bg-surface rounded-[2rem] p-8 border border-outline-variant/20 hover:border-secondary/40 transition-all duration-500">
+          <span class="bg-secondary/10 text-secondary text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest mb-6 inline-block">Sohbet Başlatıcı</span>
+          <h4 class="text-on-surface-variant text-[10px] uppercase tracking-[0.2em] mb-2 font-bold">Soru Kalıbı</h4>
+          <p id="alt2" class="font-headline font-bold text-xl mb-8 text-on-surface leading-snug">"Önem verdiğim bir sosyal mesele..."</p>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-sm" data-icon="bolt">bolt</span>
+            <span class="text-[10px] font-bold text-on-surface uppercase tracking-wider">%78 Yanıt Oranı</span>
+          </div>
+        </div>
+        <!-- Prompt Card 3 -->
+        <div class="bg-surface rounded-[2rem] p-8 border border-outline-variant/20 hover:border-white/20 transition-all duration-500">
+          <span class="bg-white/10 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest mb-6 inline-block">Samimiyet</span>
+          <h4 class="text-on-surface-variant text-[10px] uppercase tracking-[0.2em] mb-2 font-bold">Soru Kalıbı</h4>
+          <p id="alt3" class="font-headline font-bold text-xl mb-8 text-on-surface leading-snug">"Hayattaki basit zevklerim..."</p>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-white/60 text-sm" data-icon="favorite">favorite</span>
+            <span class="text-[10px] font-bold text-on-surface uppercase tracking-wider">Elit Görünürlük</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Unified Bottom NavBar -->
+<nav id="dynamic-navbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-[100] flex justify-around items-center h-16 bg-[#0c0e12]/90 backdrop-blur-2xl border border-white/5 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.5)] px-2">
+  <style>
+    .nav-item.active .glow-bg { opacity: 1 !important; transform: scale(1); }
+    .nav-item.active span { color: white !important; }
+    .nav-item .glow-bg { transform: scale(0.8); }
+    .bg-kinetic-gradient { background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%); }
+  </style>
+
+  <a href="analysis-results.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="analysis-results">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div>
+    <span class="material-symbols-outlined text-[28px] relative z-10 transition-colors duration-300">grid_view</span>
+  </a>
+
+  <a href="photo-performance.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="photo-performance">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div>
+    <span class="material-symbols-outlined text-[28px] relative z-10 transition-colors duration-300">photo_library</span>
+  </a>
+
+  <a href="optiscore.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="optiscore">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div>
+    <span class="material-symbols-outlined text-[28px] relative z-10 transition-colors duration-300">trending_up</span>
+  </a>
+
+  <a href="bio.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="bio">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div>
+    <span class="material-symbols-outlined text-[28px] relative z-10 transition-colors duration-300">edit_note</span>
+  </a>
+
+  <a href="profile.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="profile">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div>
+    <span class="material-symbols-outlined text-[28px] relative z-10 transition-colors duration-300">account_circle</span>
+  </a>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Navbar Init
+    const path = window.location.pathname;
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(item => {
+        const id = item.getAttribute('data-id');
+        if (path.includes(id)) {
+            item.classList.add('active');
+        }
+    });
+
+    // Header Init
+    const userName = localStorage.getItem('userName') || 'Eren';
+    const initialEl = document.getElementById('headerProfileInitials');
+    if(initialEl) initialEl.textContent = userName.charAt(0);
+
+    // Freemium Lock Check
+    const isPremium = localStorage.getItem('isPremium') === 'true';
+    if (!isPremium) {
+      const locks = document.querySelectorAll('.freemium-lock');
+      locks.forEach(lock => lock.classList.remove('hidden'));
+      
+      const blurTargets = document.querySelectorAll('.freemium-blur-target');
+      blurTargets.forEach(target => target.classList.add('blur-[8px]', 'opacity-40', 'pointer-events-none'));
+    } else {
+      const blurTargets = document.querySelectorAll('.freemium-blur-target');
+      blurTargets.forEach(target => {
+          target.classList.remove('blur-[8px]', 'opacity-20', 'opacity-40', 'pointer-events-none');
+          target.classList.add('opacity-100');
+      });
+    }
+
+    // Dynamic Empty State Check
+    const token = localStorage.getItem('token');
+    const mainContent = document.querySelector('main');
+    if (token) {
+        fetch('http://localhost:3000/api/ai/history', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        }).then(res => res.json()).then(data => {
+            if(data.status === 'success' && data.analyses.length === 0) {
+                if(mainContent) {
+                    mainContent.innerHTML = `
+                      <div class="flex flex-col items-center justify-center text-center py-20 mt-10">
+                          <span class="material-symbols-outlined text-border mb-4 opacity-70" style="font-size:80px; color:#3c494e;">grid_off</span>
+                          <h2 class="font-headline font-bold text-3xl text-on-surface mb-2 mt-4">Henüz Analiz Yok</h2>
+                          <p class="text-on-surface-variant font-body mb-8 max-w-sm mx-auto">Detaylı bir raporlama alabilmek için önce bir analiz gerçekleştirin.</p>
+                          <button onclick="window.location.href='profile-analysis-a.html'" class="bg-kinetic-gradient px-8 py-4 rounded-full font-bold text-background uppercase tracking-widest active:scale-95 transition-all w-full max-w-xs shadow-lg shadow-primary/20 hover:opacity-90">Analizi Başlat</button>
+                      </div>
+                    `;
+                }
+            }
+            if(mainContent) mainContent.classList.remove('opacity-0');
+        }).catch(err => {
+            console.error(err);
+            if(mainContent) mainContent.classList.remove('opacity-0');
+        });
+    } else {
+        if(mainContent) mainContent.classList.remove('opacity-0');
+    }
+  });
+</script>
+
+<script>
+  document.getElementById('refreshBioBtn')?.addEventListener('click', async (e) => {
+    const isPremium = localStorage.getItem('isPremium') === 'true';
+    if(!isPremium) {
+      window.location.href = 'premium.html?from=locked';
+      return;
+    }
+
+    const btnText = document.getElementById('refreshBtnText');
+    const iconSpan = e.currentTarget.querySelector('.material-symbols-outlined');
+    const originalText = btnText.innerText;
+    
+    btnText.innerText = 'Yapay Zeka Analiz Ediyor...';
+    iconSpan.classList.add('animate-spin');
+    
+    // Default fallback bio if none saved in profile yet
+    const originalBio = localStorage.getItem('userBio') || "Ben gün boyu ürün tasarlayan ve vaktinin çoğunu fontlar üzerine düşünen biriyim. Şehrin gizli espresso barlarını birlikte keşfedecek birini arıyorum.";
+
+    try {
+      const response = await fetch('http://localhost:3000/api/ai/bio', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('token')}`
+        },
+        body: JSON.stringify({ originalBio })
+      });
+      const res = await response.json();
+      
+      if(res.status === 'success' && res.data) {
+        // Animate score count up
+        const scoreTarget = res.data.score;
+        let currentScore = 0;
+        const scoreEl = document.getElementById('bioScore');
+        const interval = setInterval(() => {
+            currentScore += 2;
+            if(currentScore >= scoreTarget) {
+                currentScore = scoreTarget;
+                clearInterval(interval);
+            }
+            scoreEl.innerText = currentScore;
+        }, 30);
+
+        document.getElementById('bioCritique').innerText = res.data.critique;
+        document.getElementById('alt1').innerText = `"${res.data.alternatives[0]}"`;
+        document.getElementById('alt2').innerText = `"${res.data.alternatives[1]}"`;
+        document.getElementById('alt3').innerText = `"${res.data.alternatives[2]}"`;
+      } else {
+        alert("AI Sunucu Hatası: " + (res.error || "Bilinmeyen Hata"));
+      }
+    } catch(err) {
+      alert("Bağlantı Hatası: Lütfen Node sunucusunun çalıştığından emin olun. " + err.message);
+    } finally {
+      btnText.innerText = originalText;
+      iconSpan.classList.remove('animate-spin');
+    }
+  });
+</script>
+
+</body>
+</html>

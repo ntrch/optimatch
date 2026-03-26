@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Ayarlar | OPTIMATCH</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            background-color: #0c0d0f;
+            color: #e2e2e9;
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-panel {
+            background: rgba(18, 20, 24, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-brand {
+            background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%);
+        }
+        .kinetic-gradient, .bg-kinetic-gradient {
+            background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#00CCFF",
+                "secondary": "#A855F7",
+                "surface": "#0c0d0f",
+                "surface-container": "#121418",
+                "surface-container-low": "#1a1c21",
+                "surface-container-high": "#23262d",
+                "on-surface": "#e2e2e9",
+                "on-surface-variant": "#9ca3af",
+                "outline-variant": "#2d3139"
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+              },
+              borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+    <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 flex items-center justify-center overflow-hidden">
+                <img alt="OPTIMATCH Logo" class="w-full h-full object-contain" src="assets/OptiMatchlogo.png"/>
+            </div>
+            <span class="font-headline font-black tracking-tight text-white text-xl uppercase">OPTIMATCH</span>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <!-- Dynamic Header Initials -->
+        <div class="flex items-center gap-3">
+          <div onclick="window.location.href='account.html'" class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center overflow-hidden cursor-pointer hover:bg-surface-variant transition-colors">
+            <span class="font-headline font-bold text-sm text-primary uppercase" id="headerProfileInitials">E</span>
+          </div>
+          <span class="font-body text-sm text-on-surface font-bold tracking-tight">Kullanıcı Paneli</span>
+        </div>
+        <span onclick="window.location.href='preferences.html'" class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-200 cursor-pointer" data-icon="settings">settings</span>
+    </div>
+</header>
+
+<main class="pt-24 px-6 max-w-3xl mx-auto">
+<!-- User Profile Summary -->
+<section class="mb-10">
+    <div class="bg-surface-container-low border border-outline-variant/20 rounded-2xl p-6 flex gap-6 shadow-xl items-center">
+        <div class="relative flex-shrink-0">
+            <div class="w-20 h-20 rounded-full overflow-hidden p-0.5 bg-gradient-brand">
+                <div class="w-full h-full rounded-full overflow-hidden border-2 border-surface-container-low flex items-center justify-center bg-surface-container-high">
+                    <span class="font-headline font-bold text-4xl text-primary uppercase" id="profileAvatarFallback">E</span>
+                </div>
+            </div>
+            <div class="absolute bottom-0 right-0 bg-primary text-surface rounded-full p-1 ring-2 ring-surface-container-low">
+                <span class="material-symbols-outlined text-[16px] block" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+            </div>
+        </div>
+        <div class="flex-1">
+            <h2 class="font-headline text-2xl font-bold tracking-tight text-on-surface" id="profileNameDisplay">Eren</h2>
+            <!-- Dynamic plan badge, injected by JS -->
+            <p class="font-body text-sm uppercase flex items-center gap-2 mt-2" id="planBadgeContainer"></p>
+        </div>
+        <button id="editProfileBtn" class="bg-surface-container-high text-primary font-label text-sm font-bold px-5 py-2.5 rounded-full hover:bg-white/5 transition-all active:scale-95 border border-primary/20 flex-shrink-0">
+            DÜZENLE
+        </button>
+    </div>
+</section>
+
+<!-- Settings List -->
+<div class="space-y-6">
+    <!-- Account Section -->
+    <div class="space-y-2">
+        <h3 class="font-headline text-[11px] font-bold text-on-surface-variant uppercase tracking-[0.2em] px-2 mb-3">Temel Kimlik</h3>
+        <button onclick="window.location.href='account.html'" class="w-full flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container-high transition-all rounded-2xl group active:scale-[0.98] border border-outline-variant/10">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined" data-icon="person">person</span>
+                </div>
+                <div class="text-left">
+                    <p class="font-label font-bold text-on-surface">Hesap</p>
+                    <p class="font-body text-xs text-on-surface-variant">Güvenlik, kurtarma ve veriler</p>
+                </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+        </button>
+        <button onclick="window.location.href='preferences.html'" class="w-full flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container-high transition-all rounded-2xl group active:scale-[0.98] border border-outline-variant/10">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined" data-icon="tune">tune</span>
+                </div>
+                <div class="text-left">
+                    <p class="font-label font-bold text-on-surface">Tercihler</p>
+                    <p class="font-body text-xs text-on-surface-variant">Karanlık mod ve dil ayarları</p>
+                </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+        </button>
+    </div>
+
+    <!-- Security & Subscription -->
+    <div class="space-y-2 pt-2">
+        <h3 class="font-headline text-[11px] font-bold text-on-surface-variant uppercase tracking-[0.2em] px-2 mb-3">Erişim ve Yönetim</h3>
+
+        <button class="w-full flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container-high transition-all rounded-2xl group active:scale-[0.98] border border-outline-variant/10" onclick="window.location.href='premium.html'">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                </div>
+                <div class="text-left">
+                    <p class="font-label font-bold text-on-surface">Abonelik</p>
+                    <p class="font-body text-xs text-on-surface-variant" id="subStatus"></p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2" id="subStatusBadge">
+                <!-- Injected by JS -->
+            </div>
+        </button>
+    </div>
+
+    <!-- System -->
+    <div class="space-y-2 pt-2">
+        <h3 class="font-headline text-[11px] font-bold text-on-surface-variant uppercase tracking-[0.2em] px-2 mb-3">Sistem</h3>
+        <button onclick="window.location.href='notifications.html'" class="w-full flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container-high transition-all rounded-2xl group active:scale-[0.98] border border-outline-variant/10">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                </div>
+                <div class="text-left">
+                    <p class="font-label font-bold text-on-surface">Bildirimler</p>
+                    <p class="font-body text-xs text-on-surface-variant"></p>
+                </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+        </button>
+
+
+
+        <button onclick="window.location.href='support.html'" class="w-full flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container-high transition-all rounded-2xl group active:scale-[0.98] border border-outline-variant/10">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined" data-icon="help_center">help_center</span>
+                </div>
+                <div class="text-left">
+                    <p class="font-label font-bold text-on-surface">Yardım ve Destek</p>
+                    <p class="font-body text-xs text-on-surface-variant">Taktiksel destek ve SSS</p>
+                </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+        </button>
+    </div>
+</div>
+
+<!-- Logout Action -->
+<div class="mt-12 mb-8">
+    <button class="w-full py-4 rounded-full border border-secondary/30 text-secondary font-headline font-bold uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-secondary/10 transition-all active:scale-95 duration-200" onclick="window.location.href='splash.html'">
+        <span class="material-symbols-outlined" data-icon="logout">logout</span>
+        Çıkış Yap
+    </button>
+    <p class="text-center text-[10px] text-on-surface-variant font-body mt-6 uppercase tracking-widest">
+        OPTIMATCH v2.4.12 • Kinetic Architect Edition
+    </p>
+</div>
+</main>
+
+<!-- Edit Profile Modal -->
+<div id="editProfileModal" class="fixed inset-0 z-[200] hidden flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm transition-all duration-300 opacity-0">
+    <div class="bg-surface-container w-full sm:w-[90%] max-w-md rounded-t-[2.5rem] sm:rounded-3xl p-8 border border-outline-variant/20 transform translate-y-full sm:translate-y-8 transition-transform duration-300" id="editProfileContent">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h3 class="font-headline font-bold text-2xl text-on-surface">Temel Kimlik</h3>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mt-1">Kimlik Bilgilerini Düzenle</p>
+            </div>
+            <button id="closeModalBtn" class="text-on-surface-variant hover:text-white transition-colors p-2 rounded-full bg-surface-container-high cursor-pointer flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">close</span>
+            </button>
+        </div>
+        <form id="editProfileForm" class="space-y-5">
+            <div>
+                <label class="block text-[10px] font-bold text-primary uppercase tracking-widest mb-2 pl-1">İsim</label>
+                <input type="text" id="editName" required class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-on-surface focus:border-primary/50 focus:ring-1 focus:ring-primary/50 outline-none transition-all font-headline font-semibold" value="">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-[10px] font-bold text-primary uppercase tracking-widest mb-2 pl-1">Yaş</label>
+                    <input type="number" id="editAge" required min="18" max="99" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-on-surface focus:border-primary/50 focus:ring-1 focus:ring-primary/50 outline-none transition-all font-headline font-semibold" value="26">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-primary uppercase tracking-widest mb-2 pl-1">Cinsiyet</label>
+                    <div class="relative">
+                        <select class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-on-surface focus:border-primary/50 focus:ring-1 focus:ring-primary/50 outline-none transition-all appearance-none font-headline font-semibold cursor-pointer">
+                            <option>Erkek</option>
+                            <option>Kadın</option>
+                            <option>Diğer</option>
+                        </select>
+                        <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold text-primary uppercase tracking-widest mb-2 pl-1">Biyografi Görevi</label>
+                <textarea rows="3" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-2xl px-5 py-4 text-on-surface focus:border-primary/50 focus:ring-1 focus:ring-primary/50 outline-none transition-all resize-none font-body text-sm leading-relaxed text-on-surface-variant">Gün boyu ürün tasarlayan ve vaktinin çoğunu fontlar üzerine düşünen biriyim...</textarea>
+            </div>
+            <div class="pt-6">
+                <button type="submit" class="w-full bg-kinetic-gradient py-4 rounded-full font-headline font-black text-[#0c0d0f] uppercase tracking-widest text-sm shadow-[0_10px_30px_rgba(0,204,255,0.3)] hover:opacity-90 transition-transform active:scale-95 duration-200">
+                    Değişiklikleri Kaydet
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Unified Bottom NavBar -->
+<nav id="dynamic-navbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-[100] flex justify-around items-center h-16 bg-[#0c0e12]/90 backdrop-blur-2xl border border-white/5 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.5)] px-2">
+  <style>
+    .nav-item.active .glow-bg { opacity: 1 !important; transform: scale(1); }
+    .nav-item.active span { color: white !important; }
+    .nav-item .glow-bg { transform: scale(0.8); }
+    .bg-kinetic-gradient { background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%); }
+  </style>
+
+  <a href="analysis-results.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="analysis-results">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div>
+    <span class="material-symbols-outlined text-[28px] relative z-10 transition-colors duration-300">grid_view</span>
+  </a>
+
+  <a href="photo-performance.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="photo-performance">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div>
+    <span class="material-symbols-outlined text-[28px] relative z-10 transition-colors duration-300">photo_library</span>
+  </a>
+
+  <a href="optiscore.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="optiscore">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div>
+    <span class="material-symbols-outlined text-[28px] relative z-10 transition-colors duration-300">trending_up</span>
+  </a>
+
+  <a href="bio.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="bio">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div>
+    <span class="material-symbols-outlined text-[28px] relative z-10 transition-colors duration-300">edit_note</span>
+  </a>
+
+  <a href="profile.html" class="nav-item group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 text-on-surface-variant hover:text-white" data-id="profile">
+    <div class="glow-bg absolute inset-0 rounded-full opacity-0 transition-all duration-300 bg-kinetic-gradient shadow-[0_0_20px_rgba(0,204,255,0.4)] border-2 border-[#0c0e12]"></div>
+    <span class="material-symbols-outlined text-[28px] relative z-10 transition-colors duration-300">account_circle</span>
+  </a>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Navbar highlighting
+    const path = window.location.pathname;
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(item => {
+        const id = item.getAttribute('data-id');
+        if (path.includes(id)) {
+            item.classList.add('active');
+        }
+    });
+
+    // Profile Init
+    const userName = localStorage.getItem('userName') || 'Eren';
+    document.getElementById('headerProfileInitials').textContent = userName.charAt(0).toUpperCase();
+    document.getElementById('profileNameDisplay').textContent = userName;
+    document.getElementById('editName').value = userName;
+    document.getElementById('profileAvatarFallback').textContent = userName.charAt(0).toUpperCase();
+
+    // Dynamic premium display
+    const isPremium = localStorage.getItem('isPremium') === 'true';
+    const planBadge = document.getElementById('planBadgeContainer');
+    const subStatus = document.getElementById('subStatus');
+    const subStatusBadge = document.getElementById('subStatusBadge');
+
+    if(isPremium) {
+        planBadge.innerHTML = '<span class="text-[#0c0d0f] bg-kinetic-gradient shadow-[0_4px_15px_rgba(168,85,247,0.3)] px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-white/20">GOLD</span>';
+        subStatus.innerText = 'OptiMatch Gold — Aktif';
+        subStatusBadge.innerHTML = '<span class="text-[10px] font-bold bg-primary/20 text-primary px-2 py-0.5 rounded-full border border-primary/30">AKTİF</span><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>';
+    } else {
+        planBadge.innerHTML = '<span class="text-on-surface-variant border border-outline-variant px-3 py-1 rounded-full text-[10px] font-black tracking-widest" >Ücretsiz Plan</span>';
+        subStatus.innerText = 'Ücretsiz — Gold\'a geç ve 3x daha fazla eşleş';
+        subStatusBadge.innerHTML = '<span class="text-[10px] font-bold bg-secondary/10 text-secondary px-2 py-0.5 rounded-full border border-secondary/30">ÜCRETSİZ</span><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>';
+    }
+    
+    // Modal Logic
+    const editBtn = document.getElementById('editProfileBtn');
+    const modal = document.getElementById('editProfileModal');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const modalContent = document.getElementById('editProfileContent');
+
+    function openModal() {
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            modalContent.classList.remove('translate-y-full', 'sm:translate-y-8');
+        }, 10);
+    }
+
+    function closeModal() {
+        modal.classList.add('opacity-0');
+        modalContent.classList.add('translate-y-full', 'sm:translate-y-8');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+        }, 300);
+    }
+
+    editBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if(e.target === modal) closeModal();
+    });
+
+    // Save Logic
+    document.getElementById('editProfileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newName = document.getElementById('editName').value.trim() || 'Kullanıcı';
+        localStorage.setItem('userName', newName); // Persist across the app
+        
+        // Instant visual update
+        document.getElementById('profileNameDisplay').textContent = newName;
+        document.getElementById('headerProfileInitials').textContent = newName.charAt(0);
+        document.getElementById('profileAvatarFallback').textContent = newName.charAt(0);
+        closeModal();
+    });
+});
+</script>
+</body>
+</html>

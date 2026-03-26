@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Giriş / Kayıt | OPTIMATCH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#00CCFF", "secondary": "#A855F7", "surface": "#0c0d0f",
+                "surface-container": "#121418", "surface-container-high": "#23262d",
+                "on-surface": "#e2e2e9", "on-surface-variant": "#9ca3af", "outline-variant": "#2d3139"
+              },
+              fontFamily: { "headline": ["Space Grotesk"] }
+            }
+          }
+        }
+    </script>
+    <style>
+        body { background-color: #0c0d0f; font-family: 'Space Grotesk', sans-serif; }
+        .bg-kinetic-gradient { background: linear-gradient(135deg, #00CCFF 0%, #A855F7 100%); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center justify-center p-6">
+
+    <div class="w-full max-w-md bg-surface-container rounded-3xl p-8 border border-outline-variant/30 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-kinetic-gradient"></div>
+        <button onclick="window.history.back()" class="absolute left-6 top-6 flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant active:scale-95">
+            <span class="material-symbols-outlined text-lg">arrow_back_ios_new</span>
+        </button>
+        
+        <div class="flex flex-col items-center justify-center mb-8 mt-2">
+            <img src="assets/OptiMatchlogo.png" alt="Logo" class="w-12 h-12 mb-2">
+            <span class="font-headline font-black tracking-tight text-white text-3xl uppercase">OPTIMATCH</span>
+        </div>
+
+        <!-- Toggle -->
+        <div class="flex bg-surface-container-high rounded-full p-1 mb-8">
+            <button id="toggleLoginBtn" class="flex-1 py-2 text-sm font-bold rounded-full bg-surface text-white shadow-sm transition-all" type="button">Giriş Yap</button>
+            <button id="toggleRegisterBtn" class="flex-1 py-2 text-sm font-bold rounded-full text-on-surface-variant hover:text-white transition-all" onclick="window.location.href='signup.html'" type="button">Kayıt Ol</button>
+        </div>
+
+        <form id="authForm" class="space-y-4">
+            <div id="nameField" class="hidden">
+                <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1 ml-1">İsim</label>
+                <input type="text" id="nameInput" class="w-full bg-surface border border-outline-variant/50 rounded-xl px-4 py-3 text-white focus:border-primary outline-none transition-all">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1 ml-1">E-Posta</label>
+                <input type="email" id="emailInput" required class="w-full bg-surface border border-outline-variant/50 rounded-xl px-4 py-3 text-white focus:border-primary outline-none transition-all">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1 ml-1">Şifre</label>
+                <input type="password" id="passwordInput" required class="w-full bg-surface border border-outline-variant/50 rounded-xl px-4 py-3 text-white focus:border-primary outline-none transition-all">
+            </div>
+            
+            <button type="submit" id="submitBtn" class="w-full bg-kinetic-gradient text-black font-bold py-4 rounded-xl shadow-lg mt-6 flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+                GİRİŞ YAP <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </button>
+        </form>
+        
+        <p id="errorMsg" class="text-red-500 text-xs text-center mt-4 hidden font-bold"></p>
+    </div>
+
+<script>
+    let isLogin = true;
+
+    function toggleMode(mode) {
+        isLogin = mode === 'login';
+        document.getElementById('toggleLoginBtn').className = isLogin ? 'flex-1 py-2 text-sm font-bold rounded-full bg-surface text-white shadow-sm transition-all' : 'flex-1 py-2 text-sm font-bold rounded-full text-on-surface-variant hover:text-white transition-all';
+        document.getElementById('toggleRegisterBtn').className = !isLogin ? 'flex-1 py-2 text-sm font-bold rounded-full bg-surface text-white shadow-sm transition-all' : 'flex-1 py-2 text-sm font-bold rounded-full text-on-surface-variant hover:text-white transition-all';
+        
+        document.getElementById('nameField').classList.toggle('hidden', isLogin);
+        if(!isLogin) document.getElementById('nameInput').setAttribute('required', 'true');
+        else document.getElementById('nameInput').removeAttribute('required');
+
+        document.getElementById('submitBtn').innerHTML = isLogin ? 'GİRİŞ YAP <span class="material-symbols-outlined text-sm">arrow_forward</span>' : 'HESAP OLUŞTUR <span class="material-symbols-outlined text-sm">arrow_forward</span>';
+        document.getElementById('errorMsg').classList.add('hidden');
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const endPoint = isLogin ? '/api/auth/login' : '/api/auth/register';
+        const payload = {
+            email: document.getElementById('emailInput').value,
+            password: document.getElementById('passwordInput').value
+        };
+        if(!isLogin) payload.name = document.getElementById('nameInput').value;
+
+        // Frontend Client Validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(payload.email)) {
+            document.getElementById('errorMsg').innerText = 'Lütfen geçerli bir e-posta formatı (#@#.#) kullanın.';
+            document.getElementById('errorMsg').classList.remove('hidden');
+            return;
+        }
+        if (payload.password.length < 8) {
+            document.getElementById('errorMsg').innerText = 'Güvenlik ilkeleri gereği şifreniz en az 8 karakter olmalıdır.';
+            document.getElementById('errorMsg').classList.remove('hidden');
+            return;
+        }
+
+        const btn = document.getElementById('submitBtn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">sync</span> İşleniyor...';
+        document.getElementById('errorMsg').classList.add('hidden');
+
+        try {
+            const res = await fetch(`http://localhost:3000${endPoint}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if(!res.ok) {
+                document.getElementById('errorMsg').innerText = data.error || 'Bir hata oluştu.';
+                document.getElementById('errorMsg').classList.remove('hidden');
+            } else {
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userName', data.user.name);
+                localStorage.setItem('userEmail', data.user.email);
+                localStorage.setItem('isPremium', data.user.isPremium ? 'true' : 'false');
+                window.location.href = 'optiscore.html';
+            }
+        } catch(err) {
+            document.getElementById('errorMsg').innerText = 'Sunucuya bağlanılamadı.';
+            document.getElementById('errorMsg').classList.remove('hidden');
+        } finally {
+            btn.innerHTML = originalText;
+        }
+    });
+</script>
+</body>
+</html>
